@@ -108,7 +108,7 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
 <body>
 <div id="app">
 <aside id="nav">
-  <div class="brand">EcoSim<span>Neo·Ped</span><small>Simulador educativo · v0.6</small></div>
+  <div class="brand">EcoSim<span>Neo·Ped</span><small>Simulador educativo · v0.8</small></div>
   <button data-v="home" class="on">⌂ Inicio</button>
   <div class="sep">Aprender</div>
   <button data-v="anat">♥ Anatomía</button>
@@ -255,9 +255,11 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
     </div>
     <div>
       <div class="modes" id="modeBtns"></div>
-      <div class="screen"><canvas id="ecoC" width="760" height="640"></canvas>
+      <div class="row" style="margin:0 0 8px"><span class="small mu">Vista:</span><button class="btn small" data-lay="split">Ecografía + 3D</button><button class="btn small" data-lay="echo">Sólo ecografía</button><button class="btn small" data-lay="3d">Sólo 3D</button></div>
+      <div id="echoArea"><div class="screen"><canvas id="ecoC" width="760" height="640"></canvas>
         <canvas id="specC" width="760" height="210" style="display:none"></canvas>
-        <canvas id="mmC" width="760" height="210" style="display:none"></canvas></div>
+        <canvas id="mmC" width="760" height="210" style="display:none"></canvas></div></div>
+
       <div class="row" style="margin-top:8px">
         <button class="btn" id="freezeBtn">❄ Congelar</button>
         <span class="small mu">Cine</span><input type="range" id="c_cine" min="0" max="0.999" step="0.002" style="width:220px" disabled>
@@ -267,6 +269,11 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
       </div>
       <div class="row tools" style="margin-top:6px" id="toolBtns"></div>
       <div id="simMsg" class="fb">Seleccione una ventana y un plano. Ajuste rotación y angulación hasta obtener el plano estándar.</div>
+      <div id="v3dWrap" class="card" style="margin-top:8px;padding:8px">
+        <div class="row" style="justify-content:space-between"><b class="small">Corte en el corazón 3D</b><span class="row"><button class="btn small" data-c3="ant">Anterior</button><button class="btn small" data-c3="izq">Izquierda</button><button class="btn small" data-c3="sup">Superior</button><button class="btn small" data-c3="probe">De frente al plano</button><label class="small row"><input type="checkbox" id="c3lab" checked> Rótulos</label></span></div>
+        <canvas id="v3dC" width="760" height="440" style="width:100%;background:#f7fafc;border:1px solid var(--ln);border-radius:8px;margin-top:6px;cursor:grab;touch-action:none"></canvas>
+        <div class="small mu">Modelo 3D didáctico de un corazón normal (no se deforma con la patología). El abanico turquesa es el plano de ultrasonido: se mueve con la ventana, la rotación, la angulación, la profundidad y el sector. La «tajada» sólida es la sección que corta el plano (lo que aparece en la ecografía); el resto del corazón se ve translúcido. Arrastre para girar.</div>
+      </div>
     </div>
     <div id="simRight">
       <div class="ctl">
@@ -1892,6 +1899,79 @@ function pick3(X,Y){const P=proj3().sort((a,b)=>b.Z-a.Z);for(const q of P)if(Mat
  $('#anMode2').onclick=()=>{$('#an2wrap').style.display='';$('#an3wrap').style.display='none';$('#anMode2').classList.add('on');$('#anMode3').classList.remove('on');ANA.mode3=false;if(ANA.quiz)nextAnaQuiz();renderAna();};
  $('#anMode3').onclick=()=>{$('#an2wrap').style.display='none';$('#an3wrap').style.display='';$('#anMode3').classList.add('on');$('#anMode2').classList.remove('on');ANA.mode3=true;if(ANA.quiz)nextAnaQuiz();render3D();};
  (function spinLoop(){if(A3.spin&&CUR_VIEW==='anat'&&ANA.mode3){A3.yaw+=0.008;render3D();}requestAnimationFrame(spinLoop);})();
+})();
+/* =========================================================
+   VISTA 3D SINCRONIZADA DEL PLANO DE ADQUISICIÓN
+   Usa el modelo 3D didáctico (A3.sph). Coordenadas cm: x = izquierda del paciente, y = superior, z = anterior.
+   ========================================================= */
+const V3={yaw:0.6,pitch:0.35,drag:null,last:0,lay:Store.get('lay','split'),view:'probe'};
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],vmul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const vdot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],vcross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const vnorm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];};
+const orth=(v,d)=>{let r=vsub(v,vmul(d,vdot(v,d)));if(Math.hypot(...r)<1e-3)r=vsub([0,1,0],vmul(d,d[1]));return vnorm(r);};
+function rotAbout(v,k,a){const c=Math.cos(a),s=Math.sin(a);return vadd(vadd(vmul(v,c),vmul(vcross(k,v),s)),vmul(k,vdot(k,v)*(1-c)));}
+const LAX=vnorm([0.45,-0.87,0.19]),APEX=[1.4,-2.1,0.1];
+function planeGeom3(id){const tgt=(O,T)=>vnorm(vsub(T,O));let O,d,u;
+ switch(id){
+  case 'plax':O=[0.3,0.0,3.0];d=tgt(O,[0.5,-0.4,-0.6]);u=orth(vmul(LAX,-1),d);break;
+  case 'psaxgv':O=[0.3,0.6,3.0];d=tgt(O,[0.2,0.6,-0.5]);u=vnorm(vcross(d,LAX));break;
+  case 'psaxmv':O=[0.8,-0.3,3.0];d=tgt(O,[0.7,-0.6,-0.4]);u=vnorm(vcross(d,LAX));break;
+  case 'psaxpm':O=[1.0,-0.9,3.0];d=tgt(O,[1.0,-1.3,0]);u=vnorm(vcross(d,LAX));break;
+  case 'a4c':case 'a5c':case 'a2c':case 'a3c':{O=vadd(APEX,vmul(LAX,0.8));d=vmul(LAX,-1);if(id==='a5c')d=vnorm(vadd(d,[0,0,0.35]));u=orth([1.1,-0.3,-1.1],d);
+   if(id==='a2c')u=rotAbout(u,d,72*Math.PI/180);if(id==='a3c')u=rotAbout(u,d,52*Math.PI/180);break;}
+  case 'sc4c':O=[0.2,-3.4,1.8];d=tgt(O,[0.4,-0.2,-0.3]);u=orth([1,0,0],d);break;
+  case 'scbic':O=[-1.0,-3.4,0.8];d=tgt(O,[-1.3,0.4,-0.4]);u=orth([0,0,1],d);break;
+  case 'scivc':O=[-1.0,-3.6,1.5];d=tgt(O,[-1.25,-1.2,-0.4]);u=orth([0,0,1],d);break;
+  case 'ssnarch':O=[0.3,4.2,0.6];d=tgt(O,[0.5,1.6,-0.8]);u=orth([1,0,-1.3],d);break;
+  case 'ssnsax':O=[0.3,4.2,0.6];d=tgt(O,[0.2,1.2,-0.9]);u=orth([1,0,0.5],d);break;
+  default:O=[0,0,3];d=[0,0,-1];u=[1,0,0];}
+ const dv=devNow();u=rotAbout(u,d,dv.dr*Math.PI/180);const n0=vcross(d,u);d=rotAbout(d,u,dv.dt*Math.PI/180);
+ return {O,d,u,n:vnorm(vcross(d,u))};}
+function v3Proj(cv){const cy=Math.cos(V3.yaw),sy=Math.sin(V3.yaw),cp=Math.cos(V3.pitch),sp=Math.sin(V3.pitch),k=cv.height/8.2,ox=cv.width/2,oy=cv.height/2,C=[0.4,0.1,-0.3];
+ return p0=>{const p=[p0[0]-C[0],p0[1]-C[1],p0[2]-C[2]];const x1=p[0]*cy+p[2]*sy,z1=-p[0]*sy+p[2]*cy,y2=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp;return [ox+x1*k,oy-y2*k,z2,k];};}
+function render3DSim(){const cv=$('#v3dC');if(!cv||V3.lay==='echo')return;const c=cv.getContext('2d'),pg=planeGeom3(SIM.plane),pr=v3Proj(cv);
+ if(V3.view==='probe'){const nn=pg.n;V3.yaw=Math.atan2(-nn[0],nn[2])+0.35;V3.pitch=Math.asin(clamp(nn[1],-1,1))+0.2;}
+ const s=Math.max(SIM.pt.s,0.6),R=Math.min(10,SIM.depth/s),half=SIM.sect/2*Math.PI/180,items=[];
+ c.fillStyle='#f7fafc';c.fillRect(0,0,cv.width,cv.height);
+ const cut={},disks=[];
+ for(const sp of A3.sph){const p=[sp.x,sp.y,sp.z],q=pr(p),rel=vsub(p,pg.O),dist=vdot(rel,pg.n),along=vdot(rel,pg.d),lat=vdot(rel,pg.u);
+  items.push({z:q[2],t:'s',q,r:sp.r*q[3],c:sp.c});
+  if(Math.abs(dist)<sp.r&&along>0&&along<R&&Math.abs(Math.atan2(lat,along))<half){const rr=Math.sqrt(sp.r*sp.r-dist*dist),cc=vsub(p,vmul(pg.n,dist));disks.push({cc,rr,c:sp.c,id:sp.id});cut[sp.id]=(cut[sp.id]||0)+rr*rr;}}
+ items.sort((a,b)=>a.z-b.z);
+ for(const it of items){c.globalAlpha=0.2;const g=c.createRadialGradient(it.q[0]-it.r*0.35,it.q[1]-it.r*0.35,it.r*0.1,it.q[0],it.q[1],it.r);
+  g.addColorStop(0,shade(it.c,1.3));g.addColorStop(1,shade(it.c,0.6));c.fillStyle=g;c.beginPath();c.arc(it.q[0],it.q[1],it.r,0,7);c.fill();}
+ c.globalAlpha=1;
+ // abanico (plano de ultrasonido)
+ c.fillStyle='rgba(14,138,150,.15)';c.beginPath();const o0=pr(pg.O);c.moveTo(o0[0],o0[1]);
+ for(let i=0;i<=24;i++){const a=-half+2*half*i/24,p=pr(vadd(pg.O,vadd(vmul(pg.d,R*Math.cos(a)),vmul(pg.u,R*Math.sin(a)))));c.lineTo(p[0],p[1]);}c.closePath();c.fill();
+ // sección de corte: discos de intersección en el plano (paredes y luz)
+ const disk=(D,f)=>{c.beginPath();for(let i=0;i<=18;i++){const a=i/18*2*Math.PI,p=pr(vadd(D.cc,vadd(vmul(pg.u,D.rr*f*Math.cos(a)),vmul(pg.d,D.rr*f*Math.sin(a)))));i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);}c.closePath();c.fill();};
+ disks.forEach(D=>{c.fillStyle=shade(D.c,0.75);disk(D,1);});
+ disks.forEach(D=>{c.fillStyle=shade(D.c,1.15);disk(D,0.8);});
+ // contorno del abanico
+ c.strokeStyle='rgba(14,138,150,.9)';c.lineWidth=1.6;c.beginPath();const o=pr(pg.O);c.moveTo(o[0],o[1]);
+ for(let i=0;i<=24;i++){const a=-half+2*half*i/24,p=pr(vadd(pg.O,vadd(vmul(pg.d,R*Math.cos(a)),vmul(pg.u,R*Math.sin(a)))));c.lineTo(p[0],p[1]);}c.closePath();c.stroke();
+ // transductor y marcador
+ const back=pr(vsub(pg.O,vmul(pg.d,0.9))),m=pr(vadd(pg.O,vmul(pg.u,0.45)));c.strokeStyle='#3d4a57';c.lineWidth=Math.max(8,0.45*o[3]);c.lineCap='round';c.beginPath();c.moveTo(back[0],back[1]);c.lineTo(o[0],o[1]);c.stroke();
+ c.fillStyle='#2f855a';c.beginPath();c.arc(m[0],m[1],5,0,7);c.fill();c.lineCap='butt';
+ if($('#c3lab').checked){c.font='600 11px system-ui';c.textAlign='center';c.textBaseline='middle';const cen={};A3.sph.forEach(sp=>{if(!cut[sp.id])return;const q=pr([sp.x,sp.y,sp.z]);const e=cen[sp.id]||(cen[sp.id]={x:0,y:0,n:0});e.x+=q[0];e.y+=q[1];e.n++;});
+  const placed=[];Object.entries(cen).filter(([id])=>cut[id]>0.12).forEach(([id,e])=>{let x=e.x/e.n,y=e.y/e.n;const t=LAB3[id]||id,w=c.measureText(t).width+8;for(let i=0;i<6;i++){const h=placed.find(r=>Math.abs(r[0]-x)<(r[2]+w)/2&&Math.abs(r[1]-y)<15);if(!h)break;y=h[1]+16;}placed.push([x,y,w]);
+   c.fillStyle='rgba(255,255,255,.9)';c.fillRect(x-w/2,y-8,w,16);c.strokeStyle='#c9d4de';c.lineWidth=1;c.strokeRect(x-w/2,y-8,w,16);c.fillStyle='#1b2a38';c.fillText(t,x,y+0.5);});}
+ c.textAlign='left';c.fillStyle='#5c6f80';c.font='11px system-ui';c.fillText(`${WINDOWS[PLANES[SIM.plane].win]} · ${PLANES[SIM.plane].name} · calidad ${quality()|0}%`,10,16);
+ c.fillText('● marcador del transductor',10,cv.height-10);
+ const ax=[[1,0,0,'Izq'],[0,1,0,'Sup'],[0,0,1,'Ant']],cy=Math.cos(V3.yaw),sy=Math.sin(V3.yaw),cp=Math.cos(V3.pitch),sp2=Math.sin(V3.pitch);
+ ax.forEach(([x,y,z,t])=>{const x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp2;c.strokeStyle='#8aa0b4';c.beginPath();c.moveTo(cv.width-40,cv.height-40);c.lineTo(cv.width-40+x1*24,cv.height-40-y2*24);c.stroke();c.fillStyle='#5c6f80';c.fillText(t,cv.width-40+x1*30-8,cv.height-40-y2*30);});
+}
+function setLayout(l){V3.lay=l;Store.set('lay',l);$$('[data-lay]').forEach(b=>b.classList.toggle('on',b.dataset.lay===l));$('#echoArea').style.display=l==='3d'?'none':'';$('#v3dWrap').style.display=l==='echo'?'none':'';render3DSim();}
+(function wireV3(){const cv=$('#v3dC');
+ $$('[data-lay]').forEach(b=>b.onclick=()=>setLayout(b.dataset.lay));
+ $$('[data-c3]').forEach(b=>b.onclick=()=>{V3.view=b.dataset.c3==='probe'?'probe':'free';const v={ant:[0,0.1],izq:[-Math.PI/2,0.1],sup:[0,1.35]}[b.dataset.c3];if(v){V3.yaw=v[0];V3.pitch=v[1];}$$('[data-c3]').forEach(x=>x.classList.toggle('on',x===b));render3DSim();});
+ $('#c3lab').onchange=render3DSim;
+ cv.addEventListener('pointerdown',e=>{V3.drag=[e.clientX,e.clientY];V3.view='free';$$('[data-c3]').forEach(x=>x.classList.remove('on'));cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
+ cv.addEventListener('pointermove',e=>{if(!V3.drag)return;V3.yaw+=(e.clientX-V3.drag[0])*0.01;V3.pitch=clamp(V3.pitch+(e.clientY-V3.drag[1])*0.01,-1.5,1.5);V3.drag=[e.clientX,e.clientY];render3DSim();});
+ cv.addEventListener('pointerup',()=>{V3.drag=null;cv.style.cursor='grab';});
+ (function loop(t){if(SIM_ACTIVE&&V3.lay!=='echo'&&t-V3.last>90){V3.last=t;render3DSim();}requestAnimationFrame(loop);})(0);
+ setLayout(V3.lay);
 })();
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');}catch(e){}
 </script></body></html>
