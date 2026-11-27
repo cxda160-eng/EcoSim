@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b121b"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>EcoSim Neo·Ped — Simulador de ecocardiografía neonatal y pediátrica</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>EcoSim Neo·Ped — Simulador de ecocardiografía neonatal y pediátrica</title>
 <style>
-:root{--bg:#070b10;--pn:#0f161f;--pn2:#152030;--ln:#22324a;--tx:#d9e4ee;--mu:#8299ad;--ac:#38c6d0;--ac2:#7fe3c4;--wa:#f2b84b;--er:#ef6a6a;--ok:#5fd38d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{--bg:#f3f6f9;--pn:#ffffff;--pn2:#eef3f7;--ln:#d5dee7;--tx:#1b2a38;--mu:#5c6f80;--ac:#0e8a96;--ac2:#0b6e64;--wa:#b7791f;--er:#c53030;--ok:#2f855a;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{margin:0;height:100%;overflow-x:hidden;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,select,input{font:inherit;color:inherit}
 #app{display:grid;grid-template-columns:210px minmax(0,1fr);height:100vh;height:100dvh}
@@ -13,58 +13,58 @@ img,canvas,svg,video{max-width:100%}
 .grid>*,.row>*,.card,.ctl{min-width:0}
 .card,.ctl,.fb,.disc,p,li,td{overflow-wrap:anywhere}
 select{max-width:100%}
-#nav{background:#0a1018;border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:12px 8px;gap:2px;overflow:auto}
+#nav{background:#ffffff;border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:12px 8px;gap:2px;overflow:auto}
 .brand{font-weight:800;font-size:19px;letter-spacing:.3px;padding:4px 10px 14px}.brand span{color:var(--ac);margin-left:4px}.brand small{display:block;font-weight:400;font-size:11px;color:var(--mu)}
 #nav button{background:none;border:0;text-align:left;padding:8px 10px;border-radius:7px;color:var(--mu);cursor:pointer;display:flex;gap:9px;align-items:center}
 #nav button:hover{background:var(--pn);color:var(--tx)}#nav button.on{background:var(--pn2);color:var(--tx);box-shadow:inset 3px 0 0 var(--ac)}
-#nav .sep{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#53687c;padding:12px 10px 4px}
-#nav .foot{margin-top:auto;font-size:11px;color:#5d7387;padding:10px}
+#nav .sep{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#7a8b9a;padding:12px 10px 4px}
+#nav .foot{margin-top:auto;font-size:11px;color:#7a8b9a;padding:10px}
 main{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;min-width:0}
-#top{display:flex;align-items:center;gap:14px;padding:8px 16px;border-bottom:1px solid var(--ln);background:#0b121b;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+#top{display:flex;align-items:center;gap:14px;padding:8px 16px;border-bottom:1px solid var(--ln);background:rgba(255,255,255,.96);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5;flex-wrap:wrap}
 #ptChip{display:flex;gap:10px;align-items:center;font-size:13px}#ptChip b{color:var(--ac2)}
 .chip{background:var(--pn2);border:1px solid var(--ln);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--mu)}
 #top .sp{flex:1}
-select,input[type=number],input[type=text],textarea{background:#0b131d;border:1px solid var(--ln);border-radius:6px;padding:5px 7px}
+select,input[type=number],input[type=text],textarea{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:5px 7px}
 textarea{width:100%;color:var(--tx);font:inherit;min-height:60px}
 .view{display:none;padding:16px 18px 40px}.view.on{display:block}
-h1{font-size:22px;margin:4px 0 6px}h2{font-size:17px;margin:18px 0 8px;color:#e9f3fb}h3{font-size:14px;margin:12px 0 6px;color:var(--ac2)}
+h1{font-size:22px;margin:4px 0 6px}h2{font-size:17px;margin:18px 0 8px;color:#12324a}h3{font-size:14px;margin:12px 0 6px;color:var(--ac2)}
 p{margin:6px 0}.mu{color:var(--mu)}.small{font-size:12px}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,40,60,.06)}
 .grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
 .btn{background:var(--pn2);border:1px solid var(--ln);border-radius:7px;padding:6px 11px;cursor:pointer}
-.btn:hover{border-color:var(--ac)}.btn.pri{background:#0f4e57;border-color:#1f8e98}.btn.on{background:var(--ac);color:#04131a;border-color:var(--ac);font-weight:600}
-.btn.on .tag{color:#04131a;border-color:#04131a}
+.btn:hover{border-color:var(--ac)}.btn.pri{background:#0e8a96;border-color:#0e8a96;color:#fff}.btn.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.btn.on .tag{color:#fff;border-color:#fff;background:transparent}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.disc{border:1px solid #6b5420;background:#1d170a;color:#f0d9a2;border-radius:8px;padding:8px 12px;font-size:12.5px}
+.disc{border:1px solid #e8c77a;background:#fff8e6;color:#6b4a0b;border-radius:8px;padding:8px 12px;font-size:12.5px}
 .tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:10px;border:1px solid var(--ln);color:var(--mu);margin-right:4px}
-.tag.ev{border-color:#2f7d5b;color:#7fe3b0}.tag.ctx{border-color:#7d6a2f;color:#e9cf85}.tag.sim{border-color:#2f5e7d;color:#8cc8ef}
+.tag.ev{border-color:#7cc5a1;color:#1f6b45;background:#eefaf3}.tag.ctx{border-color:#e2c27a;color:#7a5a12;background:#fff8e6}.tag.sim{border-color:#8fc0e3;color:#1c5a8a;background:#eef6fd}
 .mod{cursor:pointer;transition:.15s}.mod:hover{border-color:var(--ac);transform:translateY(-1px)}.mod h3{margin-top:0}
 /* simulator */
 #simWrap{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:12px;align-items:start}
-.ctl{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px}
+.ctl{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px;box-shadow:0 1px 3px rgba(20,40,60,.06)}
 .ctl h4{margin:8px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mu)}
 .ctl label{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin:5px 0 1px}
 .ctl label output{font-family:var(--mono);color:var(--ac2);font-size:12px}
 input[type=range]{width:100%;accent-color:var(--ac)}
 .planes{display:flex;flex-wrap:wrap;gap:4px}.planes .btn{font-size:12px;padding:4px 7px}
-.screen{background:#000;border:1px solid #1d2a3a;border-radius:10px;padding:6px;box-shadow:0 0 0 4px #0a0f15,0 10px 30px #0008}
+.screen{background:#000;border:1px solid #2a3542;border-radius:10px;padding:6px;box-shadow:0 0 0 4px #2b3540,0 8px 24px rgba(20,40,60,.25)}
 .screen canvas{display:block;width:100%;height:auto;border-radius:6px;cursor:crosshair}
 #specC,#mmC{margin-top:6px}
 .modes{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
 .tools .btn{font-size:12px}
-.fb{font-size:12.5px;padding:8px 10px;border-radius:7px;background:#0b131d;border:1px solid var(--ln);margin:6px 0}
-.fb.ok{border-color:#2f7d5b}.fb.bad{border-color:#7d2f2f}.fb.warn{border-color:#7d6a2f}
+.fb{font-size:12.5px;padding:8px 10px;border-radius:7px;background:#f7fafc;border:1px solid var(--ln);margin:6px 0}
+.fb.ok{border-color:#7cc5a1;background:#f0faf4}.fb.bad{border-color:#e6a0a0;background:#fdf2f2}.fb.warn{border-color:#e2c27a;background:#fffaf0}
 .kv{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:2px 10px;font-size:12.5px}.kv b{color:var(--mu);font-weight:500}
 table{border-collapse:collapse;width:100%;font-size:12.5px}td,th{border-bottom:1px solid var(--ln);padding:5px 6px;text-align:left}th{color:var(--mu);font-weight:500}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
 ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
-.bar{height:9px;background:#0b131d;border-radius:5px;overflow:hidden;border:1px solid var(--ln)}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1f8e98,#7fe3c4)}
-.opt{display:block;width:100%;text-align:left;margin:5px 0}.opt.ok{border-color:var(--ok);background:#0f2a1c}.opt.bad{border-color:var(--er);background:#2a0f12}
-.expl{font-size:12.5px;color:#c4d4e1;margin:2px 0 8px 10px;border-left:2px solid var(--ln);padding-left:8px}
+.bar{height:9px;background:#eef3f7;border-radius:5px;overflow:hidden;border:1px solid var(--ln)}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e8a96,#38b2ac)}
+.opt{display:block;width:100%;text-align:left;margin:5px 0}.opt.ok{border-color:var(--ok);background:#e9f7ef}.opt.bad{border-color:var(--er);background:#fdecec}
+.expl{font-size:12.5px;color:#3d4f60;margin:2px 0 8px 10px;border-left:2px solid var(--ln);padding-left:8px}
 .ref{font-size:12px;color:var(--mu)}.ref li{margin:4px 0}
 #anaInfo,#cdInfo{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
-#anaC{width:100%;max-width:560px;background:#05080c;border-radius:10px;border:1px solid var(--ln);cursor:pointer}
+#anaC{width:100%;max-width:560px;background:#f7fafc;border-radius:10px;border:1px solid var(--ln);cursor:pointer}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:5px 8px;align-items:center;font-size:13px}.calc input{width:100%}
 .res{font-family:var(--mono);color:var(--ac2);font-size:14px;margin-top:8px}
 @media (max-width:1250px){#simWrap{grid-template-columns:230px minmax(0,1fr)}#simRight{grid-column:1/-1}}
@@ -165,7 +165,7 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
       <div class="row" style="margin-bottom:8px"><button class="btn on" id="anMode2">Esquema por plano</button><button class="btn" id="anMode3">Modelo 3D</button></div>
       <div id="an2wrap"><div class="tabs" id="anaPlanes"></div>
       <canvas id="anaC" width="560" height="470"></canvas></div>
-      <div id="an3wrap" style="display:none"><canvas id="ana3C" width="560" height="470" style="width:100%;max-width:560px;background:#05080c;border-radius:10px;border:1px solid var(--ln);cursor:grab;touch-action:none"></canvas>
+      <div id="an3wrap" style="display:none"><canvas id="ana3C" width="560" height="470" style="width:100%;max-width:560px;background:#f7fafc;border-radius:10px;border:1px solid var(--ln);cursor:grab;touch-action:none"></canvas>
       <div class="row" style="margin-top:6px"><span class="small mu">Vista:</span><button class="btn small" data-v3="ant">Anterior</button><button class="btn small" data-v3="izq">Lateral izq.</button><button class="btn small" data-v3="post">Posterior</button><button class="btn small" data-v3="sup">Superior</button><button class="btn small" id="a3spin">⟳ Girar</button><label class="small row"><input type="checkbox" id="a3lab" checked> Rótulos</label></div>
       <p class="small mu">Modelo 3D didáctico simplificado (esferas y tubos; no es una reconstrucción anatómica real). Arrastre para rotar y toque una estructura. Los tabiques y válvulas se estudian mejor en los esquemas por plano.</p></div>
       <div class="row" style="margin-top:8px"><button class="btn pri" id="anaQuizBtn">Modo práctica: ubicar estructuras</button><span id="anaQuizMsg" class="small mu"></span></div>
@@ -242,7 +242,7 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
       <h4>Transductor</h4>
       <label>Rotación <output id="o_rot"></output></label><input type="range" id="c_rot" min="-45" max="45" step="1">
       <label>Angulación <output id="o_tilt"></output></label><input type="range" id="c_tilt" min="-30" max="30" step="1">
-      <canvas id="probeC" width="230" height="170" style="width:100%;margin-top:6px;background:#0b131d;border-radius:8px"></canvas>
+      <canvas id="probeC" width="230" height="170" style="width:100%;margin-top:6px;background:#f7fafc;border:1px solid var(--ln);border-radius:8px"></canvas>
       <h4>Imagen</h4>
       <label>Profundidad <output id="o_depth"></output></label><input type="range" id="c_depth" min="3" max="16" step="0.5">
       <label>Ganancia <output id="o_gain"></output></label><input type="range" id="c_gain" min="0" max="100" step="1">
@@ -272,7 +272,7 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
       <div class="ctl">
         <h4>Plano actual</h4><div id="planeInfo"></div>
         <h4>Esquema anatómico correlacionado</h4>
-        <canvas id="schC" width="280" height="235" style="width:100%;background:#05080c;border-radius:8px"></canvas>
+        <canvas id="schC" width="280" height="235" style="width:100%;background:#f7fafc;border:1px solid var(--ln);border-radius:8px"></canvas>
         <div class="small mu">Esquema didáctico (no imagen real).</div>
         <h4>Entrenamiento</h4>
         <div class="row"><button class="btn" id="acqBtn">Adquirir y evaluar plano</button><button class="btn" id="idBtn">Desafío: identificar</button></div>
@@ -891,7 +891,7 @@ function schemaFit(G,w,h,pad){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const add=(x,y,r
  const k=Math.min((w-2*pad)/(x1-x0),(h-2*pad)/(y1-y0)),ox=w/2-(x0+x1)/2*k,oy=h/2-(y0+y1)/2*k;return {k,X:x=>ox+x*k,Y:y=>oy+y*k,ix:X=>(X-ox)/k,iy:Y=>(Y-oy)/k};}
 function renderSchema(cv,planeId,P,opt={}){
  const ctx=cv.getContext('2d'),B=buildPlane(planeId,P),G=frameGeom(B,P,opt.p==null?0.7:opt.p,0,null),f=schemaFit(G,cv.width,cv.height,opt.pad||14);
- ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#05080c';ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#f7fafc';ctx.fillRect(0,0,cv.width,cv.height);
  drawGeom(ctx,G,f.X,f.Y,f.k,'schema');
  if(opt.hl){const L=G.map[opt.hl]||[];ctx.strokeStyle='#38c6d0';ctx.lineWidth=3;ctx.setLineDash([5,4]);L.forEach(o=>{if('cx' in o&&(o.rx||o.r)){ctx.beginPath();ctx.ellipse(f.X(o.cx),f.Y(o.cy),((o.rx||o.r)+(o.wall||0))*f.k+3,((o.ry||o.r)+(o.wall||0))*f.k+3,o.rot||0,0,7);ctx.stroke();}else if(o.pts){ctx.beginPath();o.pts.forEach((p,i)=>i?ctx.lineTo(f.X(p[0]),f.Y(p[1])):ctx.moveTo(f.X(p[0]),f.Y(p[1])));ctx.lineWidth=o.w*f.k+8;ctx.globalAlpha=.35;ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=3;}else if(o.a){ctx.beginPath();ctx.arc(f.X((o.a[0]+o.b[0])/2),f.Y((o.a[1]+o.b[1])/2),0.45*f.k,0,7);ctx.stroke();}});ctx.setLineDash([]);}
  if(opt.labels!==false)drawLabels(ctx,G,f.X,f.Y,opt.hl,opt.font||11);
@@ -1691,11 +1691,11 @@ mmC.addEventListener('click',e=>{if(!SIM.frozen){$('#measMsg').textContent='Cong
   mmx.fillStyle='#ffd34e';mmx.font='bold 12px ui-monospace,monospace';mmx.fillText(`${dmm.toFixed(1)} mm · ${dms.toFixed(0)} ms`,Math.max(a[0],b[0])+8,(a[1]+b[1])/2);recordMeas('mm',dmm,'mm');}});
 const SITES={para:[128,62],apic:[150,92],subc:[115,122],supr:[115,24]};
 function drawProbe(){const cv=$('#probeC'),c=cv.getContext('2d'),pl=PLANES[SIM.plane],[sx,sy]=SITES[pl.win];c.clearRect(0,0,cv.width,cv.height);
- c.strokeStyle='#3d5672';c.lineWidth=2;c.beginPath();c.moveTo(70,10);c.quadraticCurveTo(40,15,38,60);c.lineTo(48,160);c.lineTo(182,160);c.lineTo(192,60);c.quadraticCurveTo(190,15,160,10);c.stroke();
- c.beginPath();c.moveTo(115,18);c.lineTo(115,112);c.stroke();c.fillStyle='#16304a';c.beginPath();c.ellipse(135,80,22,17,-0.5,0,7);c.fill();
- c.fillStyle='#8299ad';c.font='10px system-ui';c.fillText('der.',44,150);c.fillText('izq.',165,150);
+ c.strokeStyle='#8aa0b4';c.lineWidth=2;c.beginPath();c.moveTo(70,10);c.quadraticCurveTo(40,15,38,60);c.lineTo(48,160);c.lineTo(182,160);c.lineTo(192,60);c.quadraticCurveTo(190,15,160,10);c.stroke();
+ c.beginPath();c.moveTo(115,18);c.lineTo(115,112);c.stroke();c.fillStyle='#f3c3c3';c.beginPath();c.ellipse(135,80,22,17,-0.5,0,7);c.fill();
+ c.fillStyle='#5c6f80';c.font='10px system-ui';c.fillText('der.',44,150);c.fillText('izq.',165,150);
  const ang=(pl.mark+SIM.rot)*Math.PI/180;c.save();c.translate(sx,sy);c.rotate(ang);c.fillStyle='#38c6d0';c.fillRect(-16,-5,32,10);c.fillStyle='#5fd38d';c.beginPath();c.arc(16,0,4,0,7);c.fill();c.restore();
- c.fillStyle='#d9e4ee';c.font='11px system-ui';c.fillText(`${WINDOWS[pl.win]} · marcador ●`,6,168-0);}
+ c.fillStyle='#1b2a38';c.font='11px system-ui';c.fillText(`${WINDOWS[pl.win]} · marcador ●`,6,168-0);}
 
 /* =========================================================
    ANATOMÍA
@@ -1866,7 +1866,7 @@ const A3ALIAS={RPA:'MPA',LPA:'MPA',SVC:'IVC',IA:'BR',LCC:'BR',LSC:'BR'};
 function shade(hex,f){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=v=>Math.round(clamp(f>1?v+(255-v)*(f-1):v*f,0,255));return `rgb(${m(r)},${m(g)},${m(b)})`;}
 function proj3(){const cv=$('#ana3C'),cy=Math.cos(A3.yaw),sy=Math.sin(A3.yaw),cp=Math.cos(A3.pitch),sp=Math.sin(A3.pitch),k=cv.height/8.2,ox=cv.width/2,oy=cv.height/2-0.1*k;
  return A3.sph.map(s=>{const x1=s.x*cy+s.z*sy,z1=-s.x*sy+s.z*cy,y2=s.y*cp-z1*sp,z2=s.y*sp+z1*cp;return {s,X:ox+x1*k,Y:oy-y2*k,Z:z2,R:s.r*k};});}
-function render3D(){const cv=$('#ana3C');if(!cv||$('#an3wrap').style.display==='none')return;const c=cv.getContext('2d');c.fillStyle='#05080c';c.fillRect(0,0,cv.width,cv.height);
+function render3D(){const cv=$('#ana3C');if(!cv||$('#an3wrap').style.display==='none')return;const c=cv.getContext('2d');c.fillStyle='#f7fafc';c.fillRect(0,0,cv.width,cv.height);
  const P=proj3().sort((a,b)=>a.Z-b.Z),selK=A3.sel;
  for(const q of P){const k=A3ALIAS[q.s.id]||q.s.id,hl=selK&&(k===selK||q.s.id===selK),base=q.s.c,g=c.createRadialGradient(q.X-q.R*0.35,q.Y-q.R*0.35,q.R*0.1,q.X,q.Y,q.R);
   const lift=0.82+0.18*clamp((q.Z+3)/6,0,1);g.addColorStop(0,shade(base,hl?1.6:1.35*lift));g.addColorStop(0.6,shade(base,hl?1.15:lift));g.addColorStop(1,shade(base,0.45*lift));
@@ -1876,10 +1876,10 @@ function render3D(){const cv=$('#ana3C');if(!cv||$('#an3wrap').style.display==='
   Object.entries(cen).sort((a,b)=>b[1].z-a[1].z).forEach(([id,o])=>{let x=o.x/o.n,y=o.y/o.n;const t=LAB3[id]||id,w=c.measureText(t).width+8;
    for(let i=0;i<7;i++){const h=placed.find(r=>Math.abs(r[0]-x)<(r[2]+w)/2&&Math.abs(r[1]-y)<15);if(!h)break;y=h[1]+16;}placed.push([x,y,w]);
    const k=A3ALIAS[id]||id,hl=selK&&k===selK;c.fillStyle=hl?'rgba(56,198,208,.95)':'rgba(5,10,16,.7)';c.fillRect(x-w/2,y-8,w,16);c.fillStyle=hl?'#021':'#e6f3ff';c.fillText(t,x,y+0.5);});}
- c.fillStyle='#8299ad';c.font='11px system-ui';c.textAlign='left';c.fillText('Modelo 3D didáctico · arrastre para rotar',10,cv.height-10);
+ c.fillStyle='#5c6f80';c.font='11px system-ui';c.textAlign='left';c.fillText('Modelo 3D didáctico · arrastre para rotar',10,cv.height-10);
  // indicador de orientación
  const ax=[[1,0,0,'Izq'],[0,1,0,'Sup'],[0,0,1,'Ant']],cy=Math.cos(A3.yaw),sy=Math.sin(A3.yaw),cp=Math.cos(A3.pitch),sp=Math.sin(A3.pitch);
- ax.forEach(([x,y,z,t])=>{const x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp;c.strokeStyle='#5d7387';c.beginPath();c.moveTo(cv.width-40,cv.height-40);c.lineTo(cv.width-40+x1*24,cv.height-40-y2*24);c.stroke();c.fillStyle='#8ab';c.fillText(t,cv.width-40+x1*30-8,cv.height-40-y2*30);});
+ ax.forEach(([x,y,z,t])=>{const x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp;c.strokeStyle='#8aa0b4';c.beginPath();c.moveTo(cv.width-40,cv.height-40);c.lineTo(cv.width-40+x1*24,cv.height-40-y2*24);c.stroke();c.fillStyle='#5c6f80';c.fillText(t,cv.width-40+x1*30-8,cv.height-40-y2*30);});
 }
 function pick3(X,Y){const P=proj3().sort((a,b)=>b.Z-a.Z);for(const q of P)if(Math.hypot(X-q.X,Y-q.Y)<=q.R)return q.s.id;return null;}
 (function wire3D(){const cv=$('#ana3C');
